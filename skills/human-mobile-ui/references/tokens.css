@@ -1,0 +1,104 @@
+/* tokens.css - copy into the project, then REPLACE the color and font values.
+   Do not ship these placeholder colors/fonts unchanged. */
+
+:root {
+  /* COLOR: 4-6 named values chosen for this subject */
+  --color-bg: #f7f7f5;        /* REPLACE */
+  --color-surface: #ffffff;   /* REPLACE */
+  --color-text: #1c1c1a;      /* REPLACE */
+  --color-muted: #5f5f5a;     /* REPLACE */
+  --color-accent: #2f5d50;    /* REPLACE */
+  --color-line: #dcdcd6;      /* REPLACE */
+
+  /* TYPE: 1-2 families. REPLACE with fonts picked for this brief */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-body);
+
+  /* Fluid type scale (min at ~360px, max at ~1280px) */
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1:  clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2:  clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
+  --step-3:  clamp(1.875rem, 1.5rem + 1.8vw, 3.25rem);
+
+  /* SPACING: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* LAYOUT */
+  --gutter: var(--space-4);
+  --max: 72rem;
+  --measure: 65ch;            /* keep reading text under ~80 characters */
+
+  /* SHAPE: pick a rule and keep it (e.g. small radius for controls, larger for sheets) */
+  --radius-control: 8px;
+  --radius-surface: 12px;
+
+  /* TOUCH */
+  --tap: 44px;                /* minimum touch target */
+  --tap-primary: 48px;        /* primary actions */
+
+  /* MOTION */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 160ms;
+}
+
+@media (min-width: 48em) {
+  :root { --gutter: var(--space-6); }
+}
+
+/* ---------- Safe base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;          /* fallback */
+  min-height: 100svh;         /* visible height with mobile toolbars shown */
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+img, video, svg, canvas { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; }
+p, li { max-width: var(--measure); }
+
+/* Inputs must be >= 16px or iOS Safari zooms on focus */
+input, select, textarea, button { font: inherit; }
+input, select, textarea { font-size: max(1rem, 16px); }
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Only hover-polish where hover exists */
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
