@@ -39,9 +39,24 @@ flowchart LR
 
 ## Installation
 
-### Option 1: Using `skills` CLI (Claude Code, Cursor, Codex, etc.)
+### Option 1: Using `skills` CLI (`npx skills`)
+Once pushed to GitHub, `npx skills` automatically discovers all 4 skills in `skills/`. Use `-a` / `--agent` to target a specific tool, `-g` for global install, or `--skill` to pick individual skills:
+
 ```bash
+# Interactive (auto-detects your installed agents)
 npx skills add samul005/mobile-craft-skills
+
+# Install for a specific agent
+npx skills add samul005/mobile-craft-skills -a antigravity -g
+npx skills add samul005/mobile-craft-skills -a codex -g
+npx skills add samul005/mobile-craft-skills -a claude-code -g
+npx skills add samul005/mobile-craft-skills -a cursor -g
+
+# Install all 4 skills for all detected agents without prompts
+npx skills add samul005/mobile-craft-skills --all
+
+# Install only specific skills
+npx skills add samul005/mobile-craft-skills --skill clarify-first human-mobile-ui
 ```
 
 ### Option 2: Antigravity
